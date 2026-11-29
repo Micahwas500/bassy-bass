@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://b0yy3nvlmn3v3"]
+
+[ext_resource type="Texture2D" uid="uid://bv8tx84lkq8u1" path="res://Title_name_sprite.png" id="1_s3dq4"]
+[ext_resource type="Texture2D" uid="uid://gwdw3dfgftau" path="res://DONT RESTART.png" id="2_ltf18"]
+[ext_resource type="Texture2D" uid="uid://bicis26ljgws" path="res://twinkle twinkle little star-sheet.png" id="3_stgna"]
+[ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="4_stgna"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6f2rh"]
+shader = ExtResource("4_stgna")
+shader_parameter/color_gap = Color(0.25, 0.25, 0.25, 0)
+shader_parameter/color_stripe = Color(1, 0.75, 0, 1)
+shader_parameter/divisions = 8.0
+shader_parameter/speed = 0.1
+shader_parameter/angle = 0.7854
+shader_parameter/stripe_width = 0.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bw3ic"]
+atlas = ExtResource("1_s3dq4")
+region = Rect2(0, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltf18"]
+atlas = ExtResource("1_s3dq4")
+region = Rect2(100, 0, 100, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6f2rh"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bw3ic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltf18")
+}],
+"loop": 1,
+"name": &"title one",
+"speed": 3.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_dsxr0"]
+script/source = "extends AnimatedSprite2D
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6f2rh"]
+size = Vector2(76, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsxr0"]
+atlas = ExtResource("2_ltf18")
+region = Rect2(0, 0, 150, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfohi"]
+atlas = ExtResource("2_ltf18")
+region = Rect2(150, 0, 150, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j6s6m"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsxr0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfohi")
+}],
+"loop": 1,
+"name": &"restart button",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3fqw"]
+atlas = ExtResource("3_stgna")
+region = Rect2(0, 0, 150, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvfja"]
+atlas = ExtResource("3_stgna")
+region = Rect2(150, 0, 150, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5d6qj"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3fqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvfja")
+}],
+"loop": 1,
+"name": &"play button animation",
+"speed": 3.0
+}]
+
+[sub_resource type="Animation" id="Animation_s3dq4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pby50"]
+resource_name = "Screen Fadeout"
+length = 0.6680016528338194
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.501, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s3dq4"]
+_data = {
+&"RESET": SubResource("Animation_s3dq4"),
+&"Screen Fadeout": SubResource("Animation_pby50")
+}
+
+[node name="Node2D" type="Node2D" unique_id=839821323]
+texture_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=894972495]
+texture_filter = 2
+material = SubResource("ShaderMaterial_6f2rh")
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(32.102707, 17.999798)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.27450982, 0.14117648, 0.3254902, 1)
+
+[node name="Title name" type="AnimatedSprite2D" parent="." unique_id=1878055743]
+position = Vector2(637, 192)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_6f2rh")
+animation = &"title one"
+frame_progress = 0.15016396
+script = SubResource("GDScript_dsxr0")
+
+[node name="TitleButtonShape" type="Area2D" parent="Title name" unique_id=390329744]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/TitleButtonShape" unique_id=2032729876]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_6f2rh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Title name" unique_id=690213473]
+
+[node name="Restart" type="AnimatedSprite2D" parent="Title name" unique_id=1133144150]
+position = Vector2(-73.833336, 74.833336)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_j6s6m")
+animation = &"restart button"
+frame_progress = 0.30056652
+
+[node name="RestartButtonShape" type="Area2D" parent="Title name/Restart" unique_id=1499321388]
+scale = Vector2(1.5819818, 0.74683815)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/Restart/RestartButtonShape" unique_id=2010285236]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_6f2rh")
+
+[node name="Play button" type="AnimatedSprite2D" parent="Title name" unique_id=119458396]
+position = Vector2(-2.5000038, 48.666664)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_5d6qj")
+animation = &"play button animation"
+frame_progress = 0.085909426
+
+[node name="PlayButtonShape" type="Area2D" parent="Title name/Play button" unique_id=701171305]
+scale = Vector2(1.710936, 1.0309842)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/Play button/PlayButtonShape" unique_id=1257987448]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_6f2rh")
+
+[node name="ScreenTransition!!!" type="ColorRect" parent="." unique_id=1880513457]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99856675, 1)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenTransition!!!" unique_id=1308622039]
+libraries/ = SubResource("AnimationLibrary_s3dq4")
