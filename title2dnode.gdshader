@@ -1,18 +1,18 @@
 shader_type canvas_item;
 
 uniform vec4 color_gap : source_color = vec4(0, 0, .4, 1);
-uniform vec4 color_stripe : source_color = vec4(0.274509804, 0.141176471, 0.325490196, 1);
+uniform vec4 color_stripe : source_color = vec4(0.274509804, 0.141176471, 0.325490196, .9);
 
 uniform sampler2D stripe_gradient;
 
-uniform float divisions = 2.0;
+uniform float divisions = 7.0;
 uniform float speed = 0.1;
 uniform float angle = 0.3;
 
 // Controls how much of each division is occupied by a stripe.
 // 0.5 = stripe takes half the space
 // 0.25 = stripe takes a quarter of the space
-uniform float stripe_width : hint_range(0.4, 1.0) = .6;
+uniform float stripe_width : hint_range(0.1, 1.0) = .6;
 
 void fragment() {
 	// Rotate and animate UVs

@@ -3,6 +3,45 @@
 [ext_resource type="AudioStream" uid="uid://bnywugjwlav2h" path="res://16-Bit Beat Em All _Clement Panchout.wav" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://d1jthf4ilg63n" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://b7ph8fh7yyrjj" path="res://music_player.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="4_1bvp3"]
+
+[sub_resource type="Animation" id="Animation_s3dq4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pby50"]
+resource_name = "Screen Fadeout"
+length = 0.6680016528338194
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(7.5, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lquwl"]
+_data = {
+&"RESET": SubResource("Animation_s3dq4"),
+&"Screen Fadeout": SubResource("Animation_pby50")
+}
 
 [node name="Node2D" type="Node2D" unique_id=314743209]
 script = ExtResource("1_h2yge")
@@ -11,3 +50,21 @@ script = ExtResource("1_h2yge")
 stream = ExtResource("1_0xm2m")
 autoplay = true
 script = ExtResource("2_h2yge")
+
+[node name="ScreenTransition!!!" type="ColorRect" parent="." unique_id=338560860]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99856675, 1)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("4_1bvp3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenTransition!!!" unique_id=123486835]
+libraries/ = SubResource("AnimationLibrary_lquwl")
