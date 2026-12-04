@@ -11,34 +11,38 @@
 [ext_resource type="Script" uid="uid://cswggkaagvihg" path="res://play_button.gd" id="6_s3fqw"]
 
 [sub_resource type="Gradient" id="Gradient_s3fqw"]
-offsets = PackedFloat32Array(0, 0.28947368, 0.7105263, 0.99473685)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.19999999, 0.7, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.66656864, 0.6665687, 0.66656864, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_cy2sd"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5prcp"]
 gradient = SubResource("Gradient_s3fqw")
+width = 512
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yfohi"]
 shader = ExtResource("4_stgna")
 shader_parameter/color_gap = Color(0, 0, 0.4, 0)
 shader_parameter/color_stripe = Color(0.33841133, 7.132977e-05, 0.33449185, 1)
-shader_parameter/stripe_gradient = SubResource("GradientTexture1D_cy2sd")
+shader_parameter/stripe_gradient = SubResource("GradientTexture1D_5prcp")
 shader_parameter/divisions = 8.0
 shader_parameter/speed = 0.07
 shader_parameter/angle = 0.3
 shader_parameter/stripe_width = 0.50000002049012
 
 [sub_resource type="Gradient" id="Gradient_xvfja"]
-offsets = PackedFloat32Array(0, 0.24736843, 0.80526316, 1)
+interpolation_mode = 2
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0, 0.21052632, 0.77894735, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_pawq1"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ia8mn"]
 gradient = SubResource("Gradient_xvfja")
+width = 200
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5d6qj"]
 shader = ExtResource("2_yfohi")
 shader_parameter/color_gap = Color(0, 0, 0, 0)
 shader_parameter/color_stripe = Color(0.27450982, 0.14117648, 0.3254902, 1)
-shader_parameter/stripe_gradient = SubResource("GradientTexture1D_pawq1")
+shader_parameter/stripe_gradient = SubResource("GradientTexture1D_ia8mn")
 shader_parameter/divisions = 5.0
 shader_parameter/speed = 0.1
 shader_parameter/angle = 1.4
@@ -174,8 +178,8 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.6666667),
-"transitions": PackedFloat32Array(0.43527535, 1, 1),
+"times": PackedFloat32Array(0, 0.48333332, 0.6666667),
+"transitions": PackedFloat32Array(0.094102114, 0.7320426, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
 }
@@ -196,6 +200,7 @@ scale = Vector2(31.997358, 17.997942)
 color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
 
 [node name="Background1" type="ColorRect" parent="." unique_id=894972495]
+z_index = 1
 material = SubResource("ShaderMaterial_yfohi")
 offset_right = 39.872025
 offset_bottom = 40.00045
@@ -205,11 +210,13 @@ size_flags_vertical = 3
 color = Color(0.27450982, 0.14117648, 0.3254902, 1)
 
 [node name="Background2" type="ColorRect" parent="." unique_id=2057972001]
+z_index = 1
 material = SubResource("ShaderMaterial_5d6qj")
 offset_right = 1280.0
 offset_bottom = 720.0
 
 [node name="Title name" type="AnimatedSprite2D" parent="." unique_id=1878055743]
+z_index = 2
 position = Vector2(643, 192)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_6f2rh")
@@ -269,7 +276,7 @@ shape = SubResource("RectangleShape2D_6f2rh")
 [node name="ScreenTransition" type="ColorRect" parent="." unique_id=1880513457]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
-z_index = 1
+z_index = 4
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -277,7 +284,7 @@ offset_right = 1280.0
 offset_bottom = 720.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.99856675, 1)
+scale = Vector2(1.0000447, 0.999983)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
