@@ -83,6 +83,8 @@ shader_parameter/speed = 0.1
 shader_parameter/angle = 1.4
 shader_parameter/stripe_width = 0.45000001811512
 
+[sub_resource type="Theme" id="Theme_4vvrb"]
+
 [node name="Node2D" type="Node2D" unique_id=314743209]
 script = ExtResource("1_h2yge")
 
@@ -92,7 +94,7 @@ autoplay = true
 script = ExtResource("2_h2yge")
 
 [node name="ScreenTransition!!!" type="ColorRect" parent="." unique_id=338560860]
-z_index = 3
+z_index = 6
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -164,4 +166,5 @@ offset_top = 1.0
 offset_right = 397.0
 offset_bottom = 41.0
 scale = Vector2(15.322382, 17.973078)
+theme = SubResource("Theme_4vvrb")
 color = Color(0.40323278, 0.0019787515, 0.7136748, 1)

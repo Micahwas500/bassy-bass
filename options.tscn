@@ -1,3 +1,233 @@
 [gd_scene format=3 uid="uid://cu5cob7il18pe"]
 
+[ext_resource type="Script" uid="uid://bcit1m7hskfmd" path="res://optionsnode2d.gd" id="1_5v8ap"]
+[ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="2_se8ut"]
+[ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="3_07a1d"]
+[ext_resource type="Texture2D" uid="uid://ddrigxfb23qcl" path="res://new_gradient_texture_1d.tres" id="4_kls10"]
+
+[sub_resource type="Animation" id="Animation_pby50"]
+resource_name = "Screen Fadeout"
+length = 0.6680016528338194
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.48333332, 0.6666667),
+"transitions": PackedFloat32Array(0.094102114, 0.7320426, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ao2gm"]
+_data = {
+&"Screen Fadeout": SubResource("Animation_pby50")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4b0jt"]
+shader = ExtResource("3_07a1d")
+shader_parameter/color_gap = Color(0, 0, 0, 0.11764706)
+shader_parameter/color_stripe = Color(0.27450982, 0.14117648, 0.3254902, 1)
+shader_parameter/stripe_gradient = ExtResource("4_kls10")
+shader_parameter/divisions = 7.0
+shader_parameter/speed = 0.1
+shader_parameter/angle = 1.4000001615
+shader_parameter/stripe_width = 0.40000001574012
+
+[sub_resource type="Shader" id="Shader_07a1d"]
+code = "shader_type canvas_item;
+
+uniform vec4 color_gap : source_color = vec4(0, 0, 0, 0);
+uniform vec4 color_stripe : source_color = vec4(0.274509804, 0.141176471, 0.325490196, 1);
+
+uniform sampler2D stripe_gradient;
+
+uniform float divisions = 7.0;
+uniform float speed = 0.1;
+uniform float angle : hint_range(-2, 2);
+
+// Controls how much of each division is occupied by a stripe.
+// 0.5 = stripe takes half the space
+// 0.25 = stripe takes a quarter of the space
+uniform float stripe_width : hint_range(0.1, 1.0) = .6;
+
+void fragment() {
+	// Rotate and animate UVs
+	float w = cos(angle) * UV.x + sin(angle) * UV.y;
+	w -= TIME * speed;
+
+	// Repeating 0-1 coordinate for each stripe segment
+	float pattern = fract(w * divisions);
+
+	// Convert pattern into stripe-local UV
+	float stripe_uv = pattern / stripe_width;
+
+	// Determine whether we're inside the stripe region
+	float inside_stripe = step(pattern, stripe_width);
+
+	// Sample gradient only within stripe area
+	float gradient_alpha = texture(
+		stripe_gradient,
+		vec2(clamp(stripe_uv, 0.3, 1.0), 0.5)
+	).r;
+
+	float stripe_mask = inside_stripe * gradient_alpha;
+
+	COLOR = mix(
+		color_gap,
+		color_stripe,
+		stripe_mask
+	);
+
+	COLOR.a = mix(
+		color_gap.a,
+		color_stripe.a,
+		stripe_mask
+	);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ao2gm"]
+shader = SubResource("Shader_07a1d")
+shader_parameter/color_gap = Color(0, 0, 0, 0.11764706)
+shader_parameter/color_stripe = Color(0.27450982, 0.14117648, 0.3254902, 1)
+shader_parameter/divisions = 7.0
+shader_parameter/speed = -0.1
+shader_parameter/angle = 1.4000001615
+shader_parameter/stripe_width = 0.40000001574012
+
+[sub_resource type="Shader" id="Shader_p8250"]
+code = "shader_type canvas_item;
+
+uniform vec4 color_gap : source_color = vec4(0, 0, 0, 0);
+uniform vec4 color_stripe : source_color = vec4(0.274509804, 0.141176471, 0.325490196, 1);
+
+uniform sampler2D stripe_gradient;
+
+uniform float divisions = 7.0;
+uniform float speed = 0.1;
+uniform float angle : hint_range(-2, 2);
+
+// Controls how much of each division is occupied by a stripe.
+// 0.5 = stripe takes half the space
+// 0.25 = stripe takes a quarter of the space
+uniform float stripe_width : hint_range(0.1, 1.0) = .6;
+
+void fragment() {
+	// Rotate and animate UVs
+	float w = cos(angle) * UV.x + sin(angle) * UV.y;
+	w -= TIME * speed;
+
+	// Repeating 0-1 coordinate for each stripe segment
+	float pattern = fract(w * divisions);
+
+	// Convert pattern into stripe-local UV
+	float stripe_uv = pattern / stripe_width;
+
+	// Determine whether we're inside the stripe region
+	float inside_stripe = step(pattern, stripe_width);
+
+	// Sample gradient only within stripe area
+	float gradient_alpha = texture(
+		stripe_gradient,
+		vec2(clamp(stripe_uv, 0.3, 1.0), 0.5)
+	).r;
+
+	float stripe_mask = inside_stripe * gradient_alpha;
+
+	COLOR = mix(
+		color_gap,
+		color_stripe,
+		stripe_mask
+	);
+
+	COLOR.a = mix(
+		color_gap.a,
+		color_stripe.a,
+		stripe_mask
+	);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kls10"]
+shader = SubResource("Shader_p8250")
+shader_parameter/color_gap = Color(0, 0, 0, 0.11764706)
+shader_parameter/color_stripe = Color(0.3372549, 0, 0.33333334, 1)
+shader_parameter/divisions = 7.0
+shader_parameter/speed = 0.1
+shader_parameter/angle = 0.30000010925
+shader_parameter/stripe_width = 0.30000001099011997
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_07a1d"]
+shader = SubResource("Shader_p8250")
+shader_parameter/color_gap = Color(0, 0, 0, 0.11764706)
+shader_parameter/color_stripe = Color(0.3372549, 0, 0.33333334, 1)
+shader_parameter/divisions = 7.0
+shader_parameter/speed = -0.1
+shader_parameter/angle = 0.30000010925
+shader_parameter/stripe_width = 0.30000001099011997
+
 [node name="Node2D" type="Node2D" unique_id=473304173]
+script = ExtResource("1_5v8ap")
+
+[node name="ScreenTransition" type="ColorRect" parent="." unique_id=379592995]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+z_index = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0000447, 0.999983)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("2_se8ut")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenTransition" unique_id=38769990]
+libraries/ = SubResource("AnimationLibrary_ao2gm")
+autoplay = &"Screen Fadeout"
+
+[node name="left" type="ColorRect" parent="." unique_id=1596823345 groups=["persist"]]
+z_index = -1
+material = SubResource("ShaderMaterial_4b0jt")
+offset_right = 39.872025
+offset_bottom = 40.00045
+scale = Vector2(32.102707, 17.999798)
+color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
+
+[node name="left2" type="ColorRect" parent="." unique_id=580751516 groups=["persist"]]
+z_index = -2
+material = SubResource("ShaderMaterial_ao2gm")
+offset_right = 39.872025
+offset_bottom = 40.00045
+scale = Vector2(32.102707, 17.999798)
+color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
+
+[node name="left3" type="ColorRect" parent="." unique_id=656387178 groups=["persist"]]
+z_index = -4
+material = SubResource("ShaderMaterial_kls10")
+offset_right = 39.872025
+offset_bottom = 40.00045
+scale = Vector2(32.102707, 17.999798)
+color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
+
+[node name="left4" type="ColorRect" parent="." unique_id=393261357 groups=["persist"]]
+z_index = -3
+material = SubResource("ShaderMaterial_07a1d")
+offset_right = 39.872025
+offset_bottom = 40.00045
+scale = Vector2(32.102707, 17.999798)
+color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2135565817 groups=["persist"]]
+z_index = -5
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(31.997358, 17.997942)
+color = Color(0.14651951, 0.00024387852, 0.36675668, 1)

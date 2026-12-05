@@ -8,7 +8,7 @@ func _ready() -> void:
 # Transition 
 func transition_to(thescene) -> void:
 	anim.play("Screen Fadeout")
-	get_tree().change_scene(thescene)
+	get_tree().change_scene_to_file(thescene)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
