@@ -294,3 +294,11 @@ script = ExtResource("5_dsxr0")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenTransition" unique_id=1308622039]
 libraries/ = SubResource("AnimationLibrary_s3dq4")
 autoplay = &"Screen Fadeout"
+
+[node name="Label" type="Label" parent="." unique_id=1716752374]
+z_index = 6
+offset_left = 438.0
+offset_top = 328.0
+offset_right = 864.0
+offset_bottom = 351.0
+text = "ALL OF THESE NEED TO BE BUTTONS (~25 mins of work)"

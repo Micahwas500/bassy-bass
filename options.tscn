@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="2_se8ut"]
 [ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="3_07a1d"]
 [ext_resource type="Texture2D" uid="uid://ddrigxfb23qcl" path="res://new_gradient_texture_1d.tres" id="4_kls10"]
+[ext_resource type="Texture2D" uid="uid://bx7661aeyv6q6" path="res://border.png" id="5_p8250"]
+[ext_resource type="Theme" uid="uid://c8guo4yf1bq1t" path="res://theme.tres" id="6_kls10"]
+[ext_resource type="Script" uid="uid://lvx0ualhptkq" path="res://spin_box.gd" id="7_0kfld"]
+[ext_resource type="Texture2D" uid="uid://bprv0blptf81u" path="res://Go Back!.png" id="8_w5qgn"]
+[ext_resource type="Script" uid="uid://oj13owdyoylg" path="res://buttonunpress.gd" id="9_vmi34"]
 
 [sub_resource type="Animation" id="Animation_pby50"]
 resource_name = "Screen Fadeout"
@@ -168,6 +173,43 @@ shader_parameter/speed = -0.1
 shader_parameter/angle = 0.30000010925
 shader_parameter/stripe_width = 0.30000001099011997
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kls10"]
+atlas = ExtResource("5_p8250")
+region = Rect2(0, 0, 384, 280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07a1d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kls10")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmi34"]
+atlas = ExtResource("8_w5qgn")
+region = Rect2(0, 0, 150, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5iem"]
+atlas = ExtResource("8_w5qgn")
+region = Rect2(150, 0, 150, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6f2rh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmi34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5iem")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=473304173]
 script = ExtResource("1_5v8ap")
 
@@ -231,3 +273,80 @@ offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(31.997358, 17.997942)
 color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1007400385]
+texture_filter = 1
+position = Vector2(637.32, 336)
+scale = Vector2(1.96, 2.05)
+sprite_frames = SubResource("SpriteFrames_07a1d")
+
+[node name="box that has settings" type="ColorRect" parent="." unique_id=959283370]
+offset_left = 298.32
+offset_top = 66.0
+offset_right = 978.32
+offset_bottom = 584.0
+color = Color(0.1542772, 0.000101393445, 0.20022479, 1)
+
+[node name="SpinBox" type="SpinBox" parent="box that has settings" unique_id=1431591493]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 33.0
+offset_right = 544.0
+offset_bottom = 86.0
+theme = ExtResource("6_kls10")
+max_value = 200.0
+step = 0.5
+allow_greater = true
+allow_lesser = true
+alignment = 1
+suffix = "%"
+custom_arrow_step = 0.5
+custom_arrow_round = true
+script = ExtResource("7_0kfld")
+
+[node name="HSlider" type="HSlider" parent="box that has settings/SpinBox" unique_id=577221625]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 52.0
+offset_right = 129.0
+offset_bottom = 68.0
+max_value = 200.0
+step = 0.5
+value = 100.0
+allow_greater = true
+tick_count = 3
+ticks_position = 3
+
+[node name="Label" type="Label" parent="box that has settings" unique_id=1020585725]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 50.0
+offset_right = 262.0
+offset_bottom = 99.0
+theme = ExtResource("6_kls10")
+text = "Volume"
+
+[node name="GoBack!" type="AnimatedSprite2D" parent="." unique_id=1499800904]
+texture_filter = 1
+position = Vector2(1123, 664)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_6f2rh")
+autoplay = "default"
+
+[node name="Buttonpress" type="Button" parent="GoBack!" unique_id=715276382]
+offset_left = -62.499954
+offset_top = -21.49997
+offset_right = 3.5000458
+offset_bottom = 9.5000305
+scale = Vector2(1.8708931, 1.2375591)
+action_mode = 0
+flat = true
+
+[node name="Buttonunpress" type="Button" parent="GoBack!" unique_id=903080987]
+offset_left = -62.499954
+offset_top = -21.49997
+offset_right = 3.5000458
+offset_bottom = 9.5000305
+scale = Vector2(1.8708931, 1.2375591)
+flat = true
+script = ExtResource("9_vmi34")
