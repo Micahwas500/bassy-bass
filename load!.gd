@@ -1,19 +1,23 @@
 extends Node2D
 var isfirstrun = 1
-const SAVE_PATH = "user://save_config_file.ini"
+const SAVE_PATH = "user://save.ini"
 var save := ConfigFile.new()
-var firsttime = save.load(SAVE_PATH)
-# Called when the node enters the scene tree for the first time.
-#OH I FOUND SOMETHING USEFUL FOR LATER! https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html!
+@export var firsttime = 1
+
+
+# check variable!
 func _ready() -> void:
 	print("this is the first time value pre changing: ", firsttime)
+	save.load(SAVE_PATH)
+	for whichtime in save.get_sections():
+		firsttime = save.get_value(whichtime, "firsttime")
 	if firsttime != 1 or firsttime != 0:
 		print("ohno!: No file")
 	if firsttime != 1:
 		firsttime = 1
 		print("it wasnt 1")
 		print("this is the first time value after changing: ", firsttime)
-		save.set_value("savedinfo", "time", 1)
+		save.set_value("save", "firsttime", 1)
 		save.save(SAVE_PATH)
 
 

@@ -8,7 +8,9 @@
 [ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="4_stgna"]
 [ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="5_dsxr0"]
 [ext_resource type="Texture2D" uid="uid://cgjdk7bkpa1ne" path="res://options.png" id="6_5prcp"]
+[ext_resource type="Script" uid="uid://2xvkqetqpj8f" path="res://restart.gd" id="6_ia8mn"]
 [ext_resource type="Script" uid="uid://cswggkaagvihg" path="res://play_button.gd" id="6_s3fqw"]
+[ext_resource type="Script" uid="uid://pksrhiwwfj87" path="res://options.gd" id="10_ey0x5"]
 
 [sub_resource type="Gradient" id="Gradient_s3fqw"]
 offsets = PackedFloat32Array(0, 0.19999999, 0.7, 0.8, 1)
@@ -90,9 +92,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 "
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6f2rh"]
-size = Vector2(76, 38)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dsxr0"]
 atlas = ExtResource("2_ltf18")
@@ -179,7 +178,7 @@ tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.48333332, 0.6666667),
-"transitions": PackedFloat32Array(0.094102114, 0.7320426, 1),
+"transitions": PackedFloat32Array(1.302759, 50.213352, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
 }
@@ -189,7 +188,7 @@ _data = {
 &"Screen Fadeout": SubResource("Animation_pby50")
 }
 
-[node name="Node2D" type="Node2D" unique_id=839821323]
+[node name="TitleNode" type="Node2D" unique_id=839821323]
 texture_filter = 1
 script = ExtResource("1_xvfja")
 
@@ -223,27 +222,20 @@ sprite_frames = SubResource("SpriteFrames_6f2rh")
 animation = &"title one"
 script = SubResource("GDScript_dsxr0")
 
-[node name="TitleButtonShape" type="Area2D" parent="Title name" unique_id=390329744]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/TitleButtonShape" unique_id=2032729876]
-position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_6f2rh")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Title name" unique_id=690213473]
-
 [node name="Restart" type="AnimatedSprite2D" parent="Title name" unique_id=1133144150]
 position = Vector2(-71.16667, 74.833336)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_j6s6m")
 animation = &"restart button"
+script = ExtResource("6_ia8mn")
 
-[node name="RestartButtonShape" type="Area2D" parent="Title name/Restart" unique_id=1499321388]
-position = Vector2(-3.333333, 0)
-scale = Vector2(1.5819818, 0.74683815)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/Restart/RestartButtonShape" unique_id=2010285236]
-position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_6f2rh")
+[node name="Button" type="Button" parent="Title name/Restart" unique_id=1733806961]
+offset_left = -64.999985
+offset_top = -21.249994
+offset_right = -56.999985
+offset_bottom = -13.249994
+scale = Vector2(15.99596, 4.7819085)
+flat = true
 
 [node name="Playbutton" type="AnimatedSprite2D" parent="Title name" unique_id=119458396]
 position = Vector2(-3.8146973e-06, 40.333332)
@@ -252,26 +244,28 @@ scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_5d6qj")
 script = ExtResource("6_s3fqw")
 
-[node name="PlayButtonShape" type="Area2D" parent="Title name/Playbutton" unique_id=701171305]
-scale = Vector2(1.710936, 1.0309842)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/Playbutton/PlayButtonShape" unique_id=1257987448]
-position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_6f2rh")
+[node name="Button" type="Button" parent="Title name/Playbutton" unique_id=1992381913]
+offset_left = 85.980576
+offset_top = 45.248898
+offset_right = 93.980576
+offset_bottom = 53.248898
+scale = Vector2(9.623237, 2.8393946)
+flat = true
 
 [node name="Options" type="AnimatedSprite2D" parent="Title name" unique_id=1175591403]
 position = Vector2(75.16667, 74.833336)
 rotation = -0.0057852548
 scale = Vector2(0.36000004, 0.36000004)
 sprite_frames = SubResource("SpriteFrames_5d6qj")
-script = ExtResource("6_s3fqw")
+script = ExtResource("10_ey0x5")
 
-[node name="OptionsButtonShape" type="Area2D" parent="Title name/Options" unique_id=1321175954]
-scale = Vector2(1.710936, 1.0309842)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Title name/Options/OptionsButtonShape" unique_id=980722853]
-position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_6f2rh")
+[node name="Button" type="Button" parent="Title name/Options" unique_id=806487305]
+offset_left = -316.36902
+offset_top = -132.38802
+offset_right = -308.36902
+offset_bottom = -124.388016
+scale = Vector2(26.651253, 8.065693)
+flat = true
 
 [node name="ScreenTransition" type="ColorRect" parent="." unique_id=1880513457]
 unique_name_in_owner = true
@@ -294,11 +288,3 @@ script = ExtResource("5_dsxr0")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenTransition" unique_id=1308622039]
 libraries/ = SubResource("AnimationLibrary_s3dq4")
 autoplay = &"Screen Fadeout"
-
-[node name="Label" type="Label" parent="." unique_id=1716752374]
-z_index = 6
-offset_left = 438.0
-offset_top = 328.0
-offset_right = 864.0
-offset_bottom = 351.0
-text = "ALL OF THESE NEED TO BE BUTTONS (~25 mins of work)"

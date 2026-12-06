@@ -8,7 +8,7 @@
 [ext_resource type="Theme" uid="uid://c8guo4yf1bq1t" path="res://theme.tres" id="6_kls10"]
 [ext_resource type="Script" uid="uid://lvx0ualhptkq" path="res://spin_box.gd" id="7_0kfld"]
 [ext_resource type="Texture2D" uid="uid://bprv0blptf81u" path="res://Go Back!.png" id="8_w5qgn"]
-[ext_resource type="Script" uid="uid://oj13owdyoylg" path="res://buttonunpress.gd" id="9_vmi34"]
+[ext_resource type="Script" uid="uid://ds5yjsd30fgv2" path="res://go_back!.gd" id="9_vmi34"]
 
 [sub_resource type="Animation" id="Animation_pby50"]
 resource_name = "Screen Fadeout"
@@ -332,8 +332,9 @@ position = Vector2(1123, 664)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_6f2rh")
 autoplay = "default"
+script = ExtResource("9_vmi34")
 
-[node name="Buttonpress" type="Button" parent="GoBack!" unique_id=715276382]
+[node name="Buttonupanddown" type="Button" parent="GoBack!" unique_id=715276382]
 offset_left = -62.499954
 offset_top = -21.49997
 offset_right = 3.5000458
@@ -341,12 +342,3 @@ offset_bottom = 9.5000305
 scale = Vector2(1.8708931, 1.2375591)
 action_mode = 0
 flat = true
-
-[node name="Buttonunpress" type="Button" parent="GoBack!" unique_id=903080987]
-offset_left = -62.499954
-offset_top = -21.49997
-offset_right = 3.5000458
-offset_bottom = 9.5000305
-scale = Vector2(1.8708931, 1.2375591)
-flat = true
-script = ExtResource("9_vmi34")

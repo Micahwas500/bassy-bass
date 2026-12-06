@@ -1,0 +1,31 @@
+extends AnimatedSprite2D
+var isfirstrun = 1
+const SAVE_PATH = "user://save.ini"
+var save := ConfigFile.new()
+var firsttime = 1
+
+func _ready() -> void:
+	var button = $Buttonupanddown
+	button.button_down.connect(_button_pressed)
+	button.button_up.connect(_button_unpressed)
+	pass # Replace with function body.
+
+
+func _button_pressed():
+	print("pressed")
+
+func _button_unpressed():
+	print("released")
+	save.load(SAVE_PATH)
+	for whichtime in save.get_sections():
+		firsttime = save.get_value(whichtime, "firsttime")
+	if firsttime == 1:
+		print("this is the first time value after changing: ", firsttime)
+		save.set_value("save", "firsttime", 0)
+		save.save(SAVE_PATH)
+	%ScreenTransition.transition_to("res://title2dnode.tscn")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
