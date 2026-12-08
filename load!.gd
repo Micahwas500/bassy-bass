@@ -31,4 +31,6 @@ func _process(delta: float) -> void:
 		if firsttime == 1:
 			print("HEY SETTINGS! YES IT WORKS!")
 			%ScreenTransition.transition_to("res://options.tscn")
+		elif firsttime == 0:
+			pass
 	pass

@@ -3,6 +3,7 @@ var isfirstrun = 1
 const SAVE_PATH = "user://save.ini"
 var save := ConfigFile.new()
 var firsttime = 1
+var rotatetime = 0
 
 func _ready() -> void:
 	var button = $Buttonupanddown
@@ -13,6 +14,8 @@ func _ready() -> void:
 
 func _button_pressed():
 	print("pressed")
+	rotatetime = 10
+
 
 func _button_unpressed():
 	print("released")
@@ -20,7 +23,7 @@ func _button_unpressed():
 	for whichtime in save.get_sections():
 		firsttime = save.get_value(whichtime, "firsttime")
 	if firsttime == 1:
-		print("this is the first time value after changing: ", firsttime)
+		print("this is value gotten: ", firsttime)
 		save.set_value("save", "firsttime", 0)
 		save.save(SAVE_PATH)
 	%ScreenTransition.transition_to("res://title2dnode.tscn")
@@ -28,4 +31,7 @@ func _button_unpressed():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if rotatetime < 0:
+		rotate(-.05)
+		rotatetime = rotatetime - 1
 	pass
