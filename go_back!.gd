@@ -14,11 +14,12 @@ func _ready() -> void:
 
 func _button_pressed():
 	print("pressed")
-	rotatetime = 10
+	rotatetime = 5
 
 
 func _button_unpressed():
 	print("released")
+	rotatetime = -5
 	save.load(SAVE_PATH)
 	for whichtime in save.get_sections():
 		firsttime = save.get_value(whichtime, "firsttime")
@@ -31,7 +32,14 @@ func _button_unpressed():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if rotatetime < 0:
-		rotate(-.05)
-		rotatetime = rotatetime - 1
+	if rotatetime > 0:
+		rotate(-.02)
+		scale.x *= 1.01
+		scale.y *= 1.01
+		rotatetime -= 1
+	elif rotatetime < 0:
+		rotate(.02)
+		scale.x *= .99
+		scale.y *= .99
+		rotatetime += 1
 	pass
