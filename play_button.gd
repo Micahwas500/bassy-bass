@@ -1,6 +1,6 @@
 extends AnimatedSprite2D
 @onready var transition = %ScreenTransition
-var where = "res://main.tscn"
+var where = "res://main.tscn "
 var hover = 0 
 var hoverdone = 0
 var rotatetime = 0

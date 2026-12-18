@@ -68,5 +68,6 @@ func _process(delta: float) -> void:
 				break
 
 
-
+# forgot thius was here
 # im gonna add a (hopefully) easy todo list at the bottom just ignore
+# add a todo list

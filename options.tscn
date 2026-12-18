@@ -210,7 +210,7 @@ animations = [{
 "speed": 2.0
 }]
 
-[node name="Node2D" type="Node2D" unique_id=473304173]
+[node name="Options_Node" type="Node2D" unique_id=473304173]
 script = ExtResource("1_5v8ap")
 
 [node name="ScreenTransition" type="ColorRect" parent="." unique_id=379592995]

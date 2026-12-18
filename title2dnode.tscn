@@ -188,11 +188,11 @@ _data = {
 &"Screen Fadeout": SubResource("Animation_pby50")
 }
 
-[node name="TitleNode" type="Node2D" unique_id=839821323]
+[node name="TitleNode" type="Node2D" unique_id=839821323 groups=["persist"]]
 texture_filter = 1
 script = ExtResource("1_xvfja")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1794749121 groups=["persist"]]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1794749121]
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(31.997358, 17.997942)
