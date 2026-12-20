@@ -14,8 +14,9 @@ func transition_to(thescene) -> void:
 	anim.play("Screen Fadeout")
 	if "firsttime" in $"..":
 		print($"..".firsttime)
-		if $"..".firsttime == 1:
-			$"..".firsttime = 0
+		if $"..".firsttime == "firsttime=1":
+			$"..".firsttime = "firsttime=0"
+			$"..".save_to_file("Firsttime=0")
 			transitioncrashstopper = 1
 			onlytimethisvariablewillcomeuphopefullythatswhyitsnameissolong = 1
 			get_tree().change_scene_to_file(thescene)
