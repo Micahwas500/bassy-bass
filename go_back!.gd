@@ -2,7 +2,7 @@ extends AnimatedSprite2D
 var isfirstrun = 1
 const SAVE_PATH = "user://save.ini"
 var save := ConfigFile.new()
-@export var firsttime = 1
+var firsttime = 1
 var rotatetime = 0
 var eof_reached = false
 var line_number = 0
@@ -23,62 +23,65 @@ func _button_pressed():
 
 
 func find_line_number(string, file):
-	var line_number = 0
 	if file.get_position() != 0:
 		print("shouldnt be 0 ", file.get_position())
 		file.seek(0)
 	else:
 		print("should be zero ", file.get_position())
-	var wholesaveline = file.get_as_text()
-	print("position gotten: ", wholesaveline.find(string))
-	if wholesaveline.find(string) != -1:
-		var where_is_it = wholesaveline.find(string)
+	var wholesave = file.get_as_text()
+	print("position gotten: ", wholesave.find(string))
+	print("this is wholesave ", wholesave)
+	if wholesave.find(string) != -1:
+		var where_is_it = wholesave.find(string)
 		return where_is_it
 	else:
-		while not file.eof_reached() and eof_reached == false:
-			line_number += 1 
-			print("you are on line:", line_number)
-			current_line_data = file.get_line()
-			print("current line says", current_line_data)
-			if current_line_data == "":
-				eof_reached = true
+		print('no string within apparently because value was wholesave.find(string)')
+		file.seek(0)
+		var where_is_it = 0
+		while not file.get_8() == "" or file.eof_reached():
+			where_is_it = file.get_8()
+		return where_is_it
 
 func save_to_file(content):
-	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	where_is = find_line_number("Firsttime=", file)
+	var location = find_line_number("Firsttime=", FileAccess.open(SAVE_PATH, FileAccess.READ))
+	file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	print("save!")
 	if file.get_position() != 0:
 		file.seek(0)
-	print("save position in file: ", where_is)
-	if where_is != 0:
-		file.seek(where_is)
+	print("save position in file: ", location)
+	if location != 0:
+		file.seek(location)
 		current_line_data = file.get_line()
 	file.store_line(content)
 
 func load_from_file(whatitwants):
 	file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if FileAccess.file_exists(SAVE_PATH):
-		if file.get_position() != 0:
-			print("was not at zero. moving to 0")
-			file.seek(0)
+		print("just in case. moving to 0")
+		file.seek(0)
+		where_is = 0
 		print("YO IT EXISTS!!!!!!!!!!")
 		where_is = find_line_number(whatitwants, file)
 		print("location in file before changing ",where_is)
-		if where_is != 0:
+		if where_is != 0 or where_is == -1:
 			file.seek(where_is)
 			print("this is at positon ", where_is)
 			info = file.get_line()
-			print(info)
+			print("pre parsing out number: ", info)
+			var parsedinfo = info.to_int()
+			print("parsed! ", parsedinfo)
+			file.close()
+			return parsedinfo
 	else:
 		print("no file (load from file error)")
 		return 
-	return info
+
 
 func _button_unpressed():
 	print("released")
 	rotatetime = -5
 	firsttime = load_from_file("Firsttime=")
-	if firsttime == "Firsttime=1":
+	if firsttime == 1:
 		print("this is value gotten: ", firsttime)
 		firsttime = 0
 		print("changed to ", firsttime)

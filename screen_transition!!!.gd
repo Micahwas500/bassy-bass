@@ -10,6 +10,8 @@ var line_number = 0
 var current_line_data = ""
 var SAVE_PATH = "user://save.ini"
 var info = "this is a sample line, if this shows up, worry"
+var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+var where_is = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	anim.play_backwards("Screen Fadeout")
@@ -18,64 +20,63 @@ func _ready() -> void:
 # I WAS WRONG IT CAME UP 4 TIMES 
 func transition_to(thescene) -> void:
 	anim.play("Screen Fadeout")
-	if firsttime == "Firsttime=1":
-		print($"..".firsttime)
-		if firsttime == "Firsttime=1":
-			firsttime = "Firsttime=0"
-			print("transition changed firsttime to ", $"..".firsttime)
-			$"..".save_to_file("Firsttime=0")
-			transitioncrashstopper = 1
-			onlytimethisvariablewillcomeuphopefullythatswhyitsnameissolong = 1
-			get_tree().change_scene_to_file(thescene)
-			print("firsttimemove!")
-		else:
-			print("failed firsttime (potentially bad")
 	await anim.animation_finished
-	if onlytimethisvariablewillcomeuphopefullythatswhyitsnameissolong == 0:
-		get_tree().change_scene_to_file(thescene)
-		anim.play_backwards("Screen Fadeout")
-	elif onlytimethisvariablewillcomeuphopefullythatswhyitsnameissolong == 1:
-		onlytimethisvariablewillcomeuphopefullythatswhyitsnameissolong = 0
-
+	get_tree().change_scene_to_file(thescene)
+	anim.play_backwards("Screen Fadeout")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 # SAVE STUFF (idk maen it just doesnt like calling functions from another script)
 func find_line_number(string, file):
-	var not_done = 0
 	if file.get_position() != 0:
+		print("shouldnt be 0 ", file.get_position())
 		file.seek(0)
-	while not file.eof_reached() and not eof_reached == true:
-		line_number += 1 
-		print("you are on line:", line_number)
-		current_line_data = file.get_line()
-		if current_line_data == string or current_line_data == "":
-			eof_reached = true
-	return line_number
+	else:
+		print("should be zero ", file.get_position())
+	var wholesave = file.get_as_text()
+	print("position gotten: ", wholesave.find(string))
+	print("this is wholesave ", wholesave)
+	if wholesave.find(string) != -1:
+		var where_is_it = wholesave.find(string)
+		return where_is_it
+	else:
+		print('no string within apparently because value was wholesave.find(string)')
+		file.seek(0)
+		var what_is_it = 1
+		while not what_is_it == "" or file.eof_reached():
+			what_is_it = file.get_8()
+		return what_is_it
 
 func save_to_file(content):
-	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	find_line_number("Firsttime=", file)
+	var location = find_line_number("Firsttime=", FileAccess.open(SAVE_PATH, FileAccess.READ))
+	file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	print("save!")
-	print("save line: ", line_number)
+	if file.get_position() != 0:
+		file.seek(0)
+	print("save position in file: ", location)
+	if location != 0:
+		file.seek(location)
+		current_line_data = file.get_line()
 	file.store_line(content)
 
 func load_from_file(whatitwants):
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file.file_exists(SAVE_PATH):
-		if file.get_position() != 0:
-			file.seek(0)
+	file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if FileAccess.file_exists(SAVE_PATH):
+		print("just in case. moving to 0")
+		file.seek(0)
+		where_is = 0
 		print("YO IT EXISTS!!!!!!!!!!")
-		find_line_number(whatitwants, file)
-		print("line number before changing ",line_number)
-		while line_number >= 1:
-			line_number -= 1
-			print("this is going through line ", line_number)
-			var current_line_text = file.get_line()
-			print(current_line_text)
-			info = current_line_text
+		where_is = find_line_number(whatitwants, file)
+		print("location in file before changing ",where_is)
+		if where_is != 0:
+			file.seek(where_is)
+			print("this is at positon ", where_is)
+			info = file.get_line()
+			print("pre parsing out number: ", info)
+			var parsedinfo = info.to_int()
+			print("parsed! ", parsedinfo)
+			return parsedinfo
 	else:
 		print("no file (load from file error)")
-		return
-	return info
+		return 
