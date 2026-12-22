@@ -2,62 +2,91 @@ extends Node2D
 var isfirstrun = 1
 const SAVE_PATH = "user://save.ini"
 var info = 1
-var line_number = 1
-var firsttime = ""
+var where_is = 0
+var firsttime = "This should NOT appear, if it does, oh no"
 var current_line_data
+var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+var eof_reached = false
+
 
 
 # wow i was never figuring this out, thanks godot docs!
-# i hope this absolute bullshit im cooking up will work
-# it is SO close
-# writing works but not reading, very good, but i need it to WORK
+	# i hope this absolute bullshit im cooking up will work
+	# it is SO close
+	# writing works but not reading, very good, but i need it to WORK
+	# literally ALMOST there plss work
+	# YES I DID IT YES YUES YES YES WHY WAS THAT SO HARD 
+	# and it broke itself, we love godot randomly breaking :) if you wanna see look at 12/21 and youll get the issue (unless it fixes itself)
+		# actually ima test that 1s
+		# restarting didnt fix it
+		# good to note, NEVER copy code ig >:(
+		# idea is that i somehow messed the code/variables up at some point
+	# well im gonna take a break now 
+	# kinda need it, ig im using these as messages now!
 func find_line_number(string, file):
-	var not_done = 0
+	var line_number = 0
 	if file.get_position() != 0:
+		print("shouldnt be 0 ", file.get_position())
 		file.seek(0)
-	while not file.eof_reached():
-		line_number += 1 
-		print("you are on line:", line_number)
-		current_line_data = file.get_line()
-		if current_line_data == string or current_line_data == "": 
-			return line_number
-	if file.eof_reached and not_done == 1:
-		return line_number
+	else:
+		print("should be zero ", file.get_position())
+	var wholesave = file.get_as_text()
+	print("position gotten: ", wholesave.find(string))
+	if wholesave.find(string) != -1:
+		var where_is_it = wholesave.find(string)
+		return where_is_it
+	else:
+		while not file.eof_reached() and eof_reached == false:
+			line_number += 1 
+			print("you are on line:", line_number)
+			current_line_data = file.get_line()
+			print("current line says", current_line_data)
+			if current_line_data == "":
+				eof_reached = true
 
 func save_to_file(content):
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	find_line_number("Firsttime=", file)
+	where_is = find_line_number("Firsttime=", file)
 	print("save!")
-	print("save line: ", line_number)
+	if file.get_position() != 0:
+		file.seek(0)
+	print("save position in file: ", where_is)
+	if where_is != 0:
+		file.seek(where_is)
+		current_line_data = file.get_line()
 	file.store_line(content)
 
 func load_from_file(whatitwants):
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file.file_exists(SAVE_PATH):
+	file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if FileAccess.file_exists(SAVE_PATH):
+		print("just in case. moving to 0")
+		file.seek(0)
 		print("YO IT EXISTS!!!!!!!!!!")
-		find_line_number(whatitwants, file)
-		print("line number before changing ",line_number)
-		while line_number >= 1:
-			line_number -= 1
-			print("this is going through line ", line_number)
-			var current_line_text = file.get_line()
-			print(current_line_text)
-			info = current_line_text
+		where_is = find_line_number(whatitwants, file)
+		print("location in file before changing ",where_is)
+		if where_is != 0:
+			file.seek(where_is)
+			print("this is at positon ", where_is)
+			info = file.get_line()
+			print(info)
+	else:
+		print("no file (load from file error)")
+		return 
 	return info
 
 
 # check variable!
 func _ready() -> void:
-	print("this, most likely should be 1, is the first time value pre changing: ", firsttime)
-	load_from_file("Firsttime=")
+	print("this should be an error: ", firsttime)
+	firsttime = load_from_file("Firsttime=")
 	print("this is info ", info)
-	if firsttime != "firsttime=1" or firsttime != "firsttime=0":
+	if not file.file_exists(SAVE_PATH):
 		print("ohno!: No file")
-	if firsttime != "firsttime=0":
-		firsttime = "firsttime=1"
-		print("it wasnt 1")
-		save_to_file("Firsttime=1")
-		print("this is the first time value after changing: ", firsttime)
+		if not firsttime == "Firsttime=0":
+			firsttime = "Firsttime=1"
+			print("it wasnt 1")
+			save_to_file("Firsttime=1")
+			print("this is the first time value after changing: ", firsttime)
 
 # all frames but only actually RUNS once. works shockingly well
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -65,11 +94,12 @@ func _process(delta: float) -> void:
 	if isfirstrun == 1:
 		print("first time through")
 		isfirstrun = 0
-		load_from_file("firsttime=")
+		firsttime = load_from_file("Firsttime=")
 		print("firsttime = ", firsttime)
-		if firsttime == "firsttime=1":
+		if not firsttime == "Firsttime=0":
 			print("HEY SETTINGS! YES IT WORKS!")
 			%ScreenTransition.transition_to("res://options.tscn")
-		elif firsttime == "firsttime=0":
+		elif firsttime == "Firsttime=0":
+			isfirstrun = 0
 			pass
 	pass

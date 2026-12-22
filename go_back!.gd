@@ -4,6 +4,12 @@ const SAVE_PATH = "user://save.ini"
 var save := ConfigFile.new()
 @export var firsttime = 1
 var rotatetime = 0
+var eof_reached = false
+var line_number = 0
+var info = "this is a sample line, if this shows up, worry"
+var current_line_data
+var where_is = 0
+var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 
 func _ready() -> void:
 	var button = $Buttonupanddown
@@ -16,24 +22,63 @@ func _button_pressed():
 	rotatetime = 5
 
 
+func find_line_number(string, file):
+	var line_number = 0
+	if file.get_position() != 0:
+		print("shouldnt be 0 ", file.get_position())
+		file.seek(0)
+	else:
+		print("should be zero ", file.get_position())
+	var wholesaveline = file.get_as_text()
+	print("position gotten: ", wholesaveline.find(string))
+	if wholesaveline.find(string) != -1:
+		var where_is_it = wholesaveline.find(string)
+		return where_is_it
+	else:
+		while not file.eof_reached() and eof_reached == false:
+			line_number += 1 
+			print("you are on line:", line_number)
+			current_line_data = file.get_line()
+			print("current line says", current_line_data)
+			if current_line_data == "":
+				eof_reached = true
+
 func save_to_file(content):
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	var line_number = 0
+	where_is = find_line_number("Firsttime=", file)
+	print("save!")
+	if file.get_position() != 0:
+		file.seek(0)
+	print("save position in file: ", where_is)
+	if where_is != 0:
+		file.seek(where_is)
+		current_line_data = file.get_line()
 	file.store_line(content)
 
-func load_from_file():
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-	var content = file.get_as_text()
-	var line_number = 0
-	if file.file_exists(SAVE_PATH):
+func load_from_file(whatitwants):
+	file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if FileAccess.file_exists(SAVE_PATH):
+		if file.get_position() != 0:
+			print("was not at zero. moving to 0")
+			file.seek(0)
 		print("YO IT EXISTS!!!!!!!!!!")
-	return content
+		where_is = find_line_number(whatitwants, file)
+		print("location in file before changing ",where_is)
+		if where_is != 0:
+			file.seek(where_is)
+			print("this is at positon ", where_is)
+			info = file.get_line()
+			print(info)
+	else:
+		print("no file (load from file error)")
+		return 
+	return info
 
 func _button_unpressed():
 	print("released")
 	rotatetime = -5
-	load_from_file()
-	if firsttime == 1:
+	firsttime = load_from_file("Firsttime=")
+	if firsttime == "Firsttime=1":
 		print("this is value gotten: ", firsttime)
 		firsttime = 0
 		print("changed to ", firsttime)
@@ -60,3 +105,4 @@ func _process(delta: float) -> void:
 		rotatetime += 1
 	pass
 # NO CRASH TIME TO FIGURE OUT PARSING :(
+# sorry past me that took like 5 days 

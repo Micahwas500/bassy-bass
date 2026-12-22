@@ -88,11 +88,6 @@ shader_parameter/stripe_width = 0.45000001811512
 [node name="GameNode2D" type="Node2D" unique_id=314743209]
 script = ExtResource("1_h2yge")
 
-[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=470887679]
-stream = ExtResource("1_0xm2m")
-autoplay = true
-script = ExtResource("2_h2yge")
-
 [node name="ScreenTransition!!!" type="ColorRect" parent="." unique_id=338560860]
 z_index = 6
 anchors_preset = 15
@@ -111,6 +106,11 @@ script = ExtResource("4_1bvp3")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenTransition!!!" unique_id=123486835]
 libraries/ = SubResource("AnimationLibrary_lquwl")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=470887679]
+stream = ExtResource("1_0xm2m")
+autoplay = true
+script = ExtResource("2_h2yge")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2135517937]
 z_index = -2

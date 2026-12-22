@@ -9,4 +9,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	value = $HSlider.value
 	max_value = $HSlider.max_value
+	$HSlider.value = value
+	
 	pass
