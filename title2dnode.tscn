@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bv8tx84lkq8u1" path="res://Title_name_sprite.png" id="1_s3dq4"]
 [ext_resource type="Script" uid="uid://cvfcrlygr0fbj" path="res://load!.gd" id="1_xvfja"]
 [ext_resource type="Texture2D" uid="uid://gwdw3dfgftau" path="res://DONT RESTART.png" id="2_ltf18"]
+[ext_resource type="Script" uid="uid://b3r1ao0gay0qn" path="res://save_thing.gd" id="2_usps2"]
 [ext_resource type="Shader" uid="uid://c6jrc2qlt3lgn" path="res://titlebackground2.gdshader" id="2_yfohi"]
 [ext_resource type="Texture2D" uid="uid://bicis26ljgws" path="res://twinkle twinkle little star-sheet.png" id="3_stgna"]
 [ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="4_stgna"]
@@ -192,10 +193,14 @@ animations = [{
 texture_filter = 1
 script = ExtResource("1_xvfja")
 
+[node name="SaveFile" type="Node" parent="." unique_id=1789396745]
+unique_name_in_owner = true
+script = ExtResource("2_usps2")
+
 [node name="ScreenTransition" type="ColorRect" parent="." unique_id=1880513457]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
-z_index = 4
+z_index = 10
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -213,27 +218,35 @@ script = ExtResource("5_dsxr0")
 libraries/ = SubResource("AnimationLibrary_s3dq4")
 autoplay = &"Screen Fadeout"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1794749121]
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1114240425]
 offset_right = 40.0
 offset_bottom = 40.0
-scale = Vector2(31.997358, 17.997942)
+scale = Vector2(32, 18)
+color = Color(0, 0, 0, 0.27450982)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect2" unique_id=1794749121]
+z_index = -2
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
 
-[node name="Background1" type="ColorRect" parent="." unique_id=894972495]
-z_index = 1
+[node name="Background1" type="ColorRect" parent="ColorRect2" unique_id=894972495]
+z_index = -1
 material = SubResource("ShaderMaterial_yfohi")
-offset_right = 39.872025
-offset_bottom = 40.00045
-scale = Vector2(32.102707, 17.999798)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(0.27450982, 0.14117648, 0.3254902, 1)
 
-[node name="Background2" type="ColorRect" parent="." unique_id=2057972001]
-z_index = 1
+[node name="Background2" type="ColorRect" parent="ColorRect2" unique_id=2057972001]
+z_index = -1
 material = SubResource("ShaderMaterial_5d6qj")
-offset_right = 1280.0
-offset_bottom = 720.0
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Title name" type="AnimatedSprite2D" parent="." unique_id=1878055743]
 z_index = 2
@@ -244,6 +257,7 @@ animation = &"title one"
 script = SubResource("GDScript_dsxr0")
 
 [node name="Restart" type="AnimatedSprite2D" parent="Title name" unique_id=1133144150]
+z_index = 2
 position = Vector2(-71.16667, 74.833336)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_j6s6m")
@@ -259,6 +273,7 @@ scale = Vector2(15.99596, 4.7819085)
 flat = true
 
 [node name="Playbutton" type="AnimatedSprite2D" parent="Title name" unique_id=119458396]
+z_index = 2
 position = Vector2(-3.8146973e-06, 40.333332)
 rotation = -0.0028926274
 scale = Vector2(0.6, 0.6)
@@ -266,14 +281,15 @@ sprite_frames = SubResource("SpriteFrames_5d6qj")
 script = ExtResource("6_s3fqw")
 
 [node name="Button" type="Button" parent="Title name/Playbutton" unique_id=1992381913]
-offset_left = 85.980576
-offset_top = 45.248898
-offset_right = 93.980576
-offset_bottom = 53.248898
+offset_left = 85.98059
+offset_top = 45.2489
+offset_right = 93.98059
+offset_bottom = 53.2489
 scale = Vector2(9.623237, 2.8393946)
 flat = true
 
 [node name="Options" type="AnimatedSprite2D" parent="Title name" unique_id=1175591403]
+z_index = 2
 position = Vector2(75.16667, 74.833336)
 rotation = -0.0057852548
 scale = Vector2(0.36000004, 0.36000004)

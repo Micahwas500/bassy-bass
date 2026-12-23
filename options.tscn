@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cu5cob7il18pe"]
 
 [ext_resource type="Script" uid="uid://bcit1m7hskfmd" path="res://optionsnode2d.gd" id="1_5v8ap"]
+[ext_resource type="Script" uid="uid://b3r1ao0gay0qn" path="res://save_thing.gd" id="2_o5iem"]
 [ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="2_se8ut"]
 [ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="3_07a1d"]
 [ext_resource type="Texture2D" uid="uid://ddrigxfb23qcl" path="res://new_gradient_texture_1d.tres" id="4_kls10"]
@@ -212,6 +213,10 @@ animations = [{
 
 [node name="Options_Node" type="Node2D" unique_id=473304173]
 script = ExtResource("1_5v8ap")
+
+[node name="SaveFile" type="Node" parent="." unique_id=339210212]
+unique_name_in_owner = true
+script = ExtResource("2_o5iem")
 
 [node name="ScreenTransition" type="ColorRect" parent="." unique_id=379592995]
 unique_name_in_owner = true

@@ -2,6 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://bnywugjwlav2h" path="res://16-Bit Beat Em All _Clement Panchout.wav" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://d1jthf4ilg63n" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://b3r1ao0gay0qn" path="res://save_thing.gd" id="2_272bh"]
 [ext_resource type="Script" uid="uid://b7ph8fh7yyrjj" path="res://music_player.gd" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="4_1bvp3"]
 [ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="5_7mycd"]
@@ -87,6 +88,10 @@ shader_parameter/stripe_width = 0.45000001811512
 
 [node name="GameNode2D" type="Node2D" unique_id=314743209]
 script = ExtResource("1_h2yge")
+
+[node name="SaveFile" type="Node" parent="." unique_id=43344991]
+unique_name_in_owner = true
+script = ExtResource("2_272bh")
 
 [node name="ScreenTransition!!!" type="ColorRect" parent="." unique_id=338560860]
 z_index = 6
