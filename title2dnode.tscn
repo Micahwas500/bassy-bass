@@ -9,9 +9,12 @@
 [ext_resource type="Shader" uid="uid://bj7ktswoophhr" path="res://title2dnode.gdshader" id="4_stgna"]
 [ext_resource type="Script" uid="uid://bn0lm1djeywyw" path="res://screen_transition!!!.gd" id="5_dsxr0"]
 [ext_resource type="Texture2D" uid="uid://cgjdk7bkpa1ne" path="res://options.png" id="6_5prcp"]
+[ext_resource type="Script" uid="uid://bqct5svioenqy" path="res://buttoncode.gd" id="6_7vhb6"]
 [ext_resource type="Script" uid="uid://2xvkqetqpj8f" path="res://restart.gd" id="6_ia8mn"]
 [ext_resource type="Script" uid="uid://cswggkaagvihg" path="res://play_button.gd" id="6_s3fqw"]
 [ext_resource type="Script" uid="uid://pksrhiwwfj87" path="res://options.gd" id="10_ey0x5"]
+[ext_resource type="Texture2D" uid="uid://bad57fr06is4s" path="res://betterborder.png" id="10_sjt0p"]
+[ext_resource type="FontFile" uid="uid://drqao141y0fss" path="res://font/mojangles-v2.otf/mojangles-v2.otf" id="11_u1fta"]
 
 [sub_resource type="Animation" id="Animation_pby50"]
 resource_name = "Screen Fadeout"
@@ -34,6 +37,8 @@ tracks/0/keys = {
 _data = {
 &"Screen Fadeout": SubResource("Animation_pby50")
 }
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ubrmu"]
 
 [sub_resource type="Gradient" id="Gradient_s3fqw"]
 offsets = PackedFloat32Array(0, 0.19999999, 0.7, 0.8, 1)
@@ -143,6 +148,29 @@ animations = [{
 "speed": 2.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1fta"]
+atlas = ExtResource("10_sjt0p")
+region = Rect2(0, 0, 384, 280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ubrmu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1fta")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="FontVariation" id="FontVariation_sjt0p"]
+base_font = ExtResource("11_u1fta")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6f2rh"]
+font = SubResource("FontVariation_sjt0p")
+font_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ia8mn"]
 atlas = ExtResource("6_5prcp")
 region = Rect2(0, 0, 150, 50)
@@ -193,6 +221,10 @@ animations = [{
 texture_filter = 1
 script = ExtResource("1_xvfja")
 
+[node name="Buttonstuff" type="Node2D" parent="." unique_id=2000669240]
+unique_name_in_owner = true
+script = ExtResource("6_7vhb6")
+
 [node name="SaveFile" type="Node" parent="." unique_id=1789396745]
 unique_name_in_owner = true
 script = ExtResource("2_usps2")
@@ -218,20 +250,21 @@ script = ExtResource("5_dsxr0")
 libraries/ = SubResource("AnimationLibrary_s3dq4")
 autoplay = &"Screen Fadeout"
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=1114240425]
+[node name="Darkener" type="ColorRect" parent="." unique_id=1114240425]
+material = SubResource("CanvasItemMaterial_ubrmu")
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(32, 18)
-color = Color(0, 0, 0, 0.27450982)
+color = Color(0, 0, 0, 0.11764706)
 
-[node name="ColorRect" type="ColorRect" parent="ColorRect2" unique_id=1794749121]
+[node name="ColorRect" type="ColorRect" parent="Darkener" unique_id=1794749121]
 z_index = -2
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 color = Color(0.14651951, 0.00024387852, 0.36675668, 1)
 
-[node name="Background1" type="ColorRect" parent="ColorRect2" unique_id=894972495]
+[node name="Background1" type="ColorRect" parent="Darkener" unique_id=894972495]
 z_index = -1
 material = SubResource("ShaderMaterial_yfohi")
 layout_mode = 0
@@ -241,7 +274,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(0.27450982, 0.14117648, 0.3254902, 1)
 
-[node name="Background2" type="ColorRect" parent="ColorRect2" unique_id=2057972001]
+[node name="Background2" type="ColorRect" parent="Darkener" unique_id=2057972001]
 z_index = -1
 material = SubResource("ShaderMaterial_5d6qj")
 layout_mode = 0
@@ -272,6 +305,52 @@ offset_bottom = -13.249994
 scale = Vector2(15.99596, 4.7819085)
 flat = true
 
+[node name="Sure?" type="AnimatedSprite2D" parent="Title name" unique_id=315792100]
+visible = false
+z_index = 4
+position = Vector2(1, 28.333336)
+scale = Vector2(0.32000002, 0.32000002)
+sprite_frames = SubResource("SpriteFrames_ubrmu")
+animation = &"new_animation"
+
+[node name="Button" type="Button" parent="Title name/Sure?" unique_id=1068996315]
+offset_left = -122.39582
+offset_top = 58.333332
+offset_right = -83.39582
+offset_bottom = 89.33333
+text = "Yes!"
+
+[node name="Button2" type="Button" parent="Title name/Sure?" unique_id=743236704]
+offset_left = 89.58333
+offset_top = 59.374996
+offset_right = 124.58333
+offset_bottom = 90.375
+text = "No!"
+
+[node name="ColorRect2" type="ColorRect" parent="Title name/Sure?" unique_id=166525446]
+offset_left = -151.04166
+offset_top = -90.104164
+offset_right = 161.95834
+offset_bottom = -40.104164
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Title name/Sure?/ColorRect2" unique_id=223098670]
+layout_mode = 0
+offset_left = 6.2500153
+offset_top = 4.6874924
+offset_right = 306.25
+offset_bottom = 44.687492
+
+[node name="Label" type="Label" parent="Title name/Sure?/ColorRect2/ColorRect" unique_id=165226219]
+layout_mode = 0
+offset_left = 8.854177
+offset_top = -5.7291646
+offset_right = 150.85417
+offset_bottom = 18.270836
+scale = Vector2(2, 2)
+text = "Are you sure?"
+label_settings = SubResource("LabelSettings_6f2rh")
+
 [node name="Playbutton" type="AnimatedSprite2D" parent="Title name" unique_id=119458396]
 z_index = 2
 position = Vector2(-3.8146973e-06, 40.333332)
@@ -281,11 +360,11 @@ sprite_frames = SubResource("SpriteFrames_5d6qj")
 script = ExtResource("6_s3fqw")
 
 [node name="Button" type="Button" parent="Title name/Playbutton" unique_id=1992381913]
-offset_left = 85.98059
-offset_top = 45.2489
-offset_right = 93.98059
-offset_bottom = 53.2489
-scale = Vector2(9.623237, 2.8393946)
+offset_left = -64.108536
+offset_top = -20.185524
+offset_right = -56.108536
+offset_bottom = -12.185524
+scale = Vector2(15.954188, 4.718212)
 flat = true
 
 [node name="Options" type="AnimatedSprite2D" parent="Title name" unique_id=1175591403]
@@ -297,9 +376,9 @@ sprite_frames = SubResource("SpriteFrames_5d6qj")
 script = ExtResource("10_ey0x5")
 
 [node name="Button" type="Button" parent="Title name/Options" unique_id=806487305]
-offset_left = -316.36902
-offset_top = -132.38802
-offset_right = -308.36902
-offset_bottom = -124.388016
-scale = Vector2(26.651253, 8.065693)
+offset_left = -64.2222
+offset_top = -22.594124
+offset_right = -56.2222
+offset_bottom = -14.594124
+scale = Vector2(15.857069, 5.1137285)
 flat = true

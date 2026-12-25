@@ -29,6 +29,7 @@ var uhhidkname = 0
 	# fix was literally just parsing idk
 	# ok nope it did NOT fix
 	# current issue is that its exploding for no reason
+	# changed one word and now its fixed :)
 func find_line_number(string):
 	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if file.get_position() != 0:
@@ -44,7 +45,6 @@ func find_line_number(string):
 	else:
 		print('no string within apparently because value was', wholesave.find(string))
 		file.seek(0)
-		var where_is_it = 0
 		var location_in_file = 0 
 		if FileAccess.file_exists(SAVE_PATH) == true:
 			file.seek(0)
@@ -57,17 +57,16 @@ func find_line_number(string):
 
 func save_to_file(content):
 	var location = find_line_number("Firsttime=")
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var file = FileAccess.open(SAVE_PATH, FileAccess.READ_WRITE)
 	if file.get_position() != 0:
 		file.seek(0)
-	file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file.get_position() != 0:
 		file.seek(0)
 	print("save!")
 	print("save position in file: ", location)
 	file.seek(location)
-	file.store_line(content)
-	file.flush()
+	print("saved data is ", content)
+	file.store_string(content)
 
 func load_from_file(whatitwants):
 	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)

@@ -1,8 +1,6 @@
 extends AnimatedSprite2D
 @onready var transition = %ScreenTransition
-var where = "res://main.tscn "
-var hover = 0 
-var hoverdone = 0
+var where = "res://main.tscn"
 var rotatetime = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,22 +10,22 @@ func _ready() -> void:
 
 
 func _button_pressed():
-	print("pressed")
-	rotatetime = 5
+	%Buttonstuff._button_pressed()
 
-func _button_unpressed():
-	print("released")
-	rotatetime = -5
-	%ScreenTransition.transition_to("")
+func _button_unpressed(where):
+	%Buttonstuff._button_unpressed(where)
 
 func _process(delta: float) -> void:
+	var bigdelta = 1/delta
 	if rotatetime > 0:
+		print("delta is ", delta)
 		rotate(-.02)
-		scale.x *= 1.01
-		scale.y *= 1.01
-		rotatetime -= 1
+		$".".scale.x *= bigdelta * 1.01 * delta
+		$".".scale.y *= bigdelta * 1.01 * delta
+		rotatetime -= bigdelta * delta
+		print("rotatetime = ", rotatetime)
 	elif rotatetime < 0:
 		rotate(.02)
-		scale.x *= .99
-		scale.y *= .99
-		rotatetime += 1
+		scale.x *= bigdelta * .99 * delta
+		scale.y *= bigdelta * .99 * delta
+		rotatetime += 60 * delta
